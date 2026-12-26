@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Phishing URL Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">🛡️ PhishGuard</div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#scanner">URL Scanner</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#history">Scan History</a>
+            <a href="#tips">Security Tips</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+
+    <!-- HOME SECTION -->
+    <section class="hero" id="home">
+        <h1>Stay Safe from <span>Phishing Attacks</span></h1>
+
+        <p>
+            Analyze suspicious URLs and identify potential phishing indicators
+            using our intelligent URL detection system.
+        </p>
+
+        <a href="#scanner" class="primary-button">
+            Start Scanning
+        </a>
+    </section>
+
+
+    <!-- URL SCANNER -->
+    <section class="section" id="scanner">
+
+        <h2>🔍 Phishing URL Scanner</h2>
+
+        <p>Enter a website URL to analyze its security indicators.</p>
+
+        <div class="scanner-box">
+
+            <input
+                type="text"
+                id="urlInput"
+                placeholder="https://example.com"
+                autocomplete="url"
+            >
+
+            <button type="button" id="scanButton" class="primary-button">
+                Scan URL
+            </button>
+
+        </div>
+
+        <p id="message"></p>
+
+
+        <!-- SCAN RESULT -->
+        <div id="result" class="result-box" style="display:none;">
+
+            <h2>Scan Results</h2>
+
+            <div class="result-details">
+
+                <p>
+                    <strong>Scanned URL:</strong>
+                    <span id="resultUrl"></span>
+                </p>
+
+                <p>
+                    <strong>Risk Level:</strong>
+                    <span id="riskLevel"></span>
+                </p>
+
+                <p>
+                    <strong>Risk Score:</strong>
+                    <span id="riskScore"></span>
+                </p>
+
+            </div>
+
+            <div class="risk-progress">
+                <div id="riskBar" class="risk-progress-bar"></div>
+            </div>
+
+
+            <h3>Security Checks</h3>
+
+            <ul id="checksList"></ul>
+
+
+            <h3>Detected Indicators</h3>
+
+            <ul id="reasonsList"></ul>
+
+
+            <!-- REPORT BUTTON -->
+            <div class="report-actions">
+
+                <button
+                    type="button"
+                    id="pdfReportButton"
+                    class="primary-button"
+                    onclick="downloadPDFReport()"
+                >
+                    📄 View / Download PDF Report
+                </button>
+
+            </div>
+
+            <p class="disclaimer">
+                Note: This system uses rule-based checks. A low-risk result
+                does not guarantee that a website is safe.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+    <section class="section" id="dashboard">
+
+        <h2>📊 Security Dashboard</h2>
+
+        <p>Overview of your URL scanning activity.</p>
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-card">
+                <h3>Total Scans</h3>
+                <p id="totalScans">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Low Risk</h3>
+                <p id="lowRisk">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Flagged URLs</h3>
+                <p id="flagged">0</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCAN HISTORY -->
+    <section class="section" id="history">
+
+        <h2>📁 Scan History</h2>
+
+        <p>View your previously scanned URLs.</p>
+
+        <div class="history-controls">
+
+            <input
+                type="text"
+                id="historySearch"
+                placeholder="Search URL or hostname..."
+            >
+
+            <select id="riskFilter">
+                <option value="all">All Risk Levels</option>
+                <option value="Low Risk">Low Risk</option>
+                <option value="Suspicious">Suspicious</option>
+                <option value="High Risk">High Risk</option>
+            </select>
+
+            <button
+                type="button"
+                class="primary-button"
+                onclick="loadHistory()"
+            >
+                🔄 Refresh
+            </button>
+
+            <button
+                type="button"
+                id="exportButton"
+                class="primary-button"
+                onclick="exportCSV()"
+            >
+                📊 Export CSV
+            </button>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <table id="historyTable">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>URL</th>
+                        <th>Hostname</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Scan Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY TIPS -->
+    <section class="section" id="tips">
+
+        <h2>🔐 Cybersecurity Tips</h2>
+
+        <div class="tips-container">
+
+            <div class="tip-card">
+                <h3>1. Check Website URLs</h3>
+                <p>
+                    Always verify the website address before entering
+                    personal information.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>2. Look for HTTPS</h3>
+                <p>
+                    Check whether the website uses HTTPS. Remember,
+                    HTTPS alone does not prove a website is trustworthy.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>3. Avoid Suspicious Links</h3>
+                <p>
+                    Do not click unknown links received through emails,
+                    messages or social media.
+                </p>
+            </div>
+
+            <div class="tip-card">
+                <h3>4. Protect Your Passwords</h3>
+                <p>
+                    Never share your passwords, banking details or
+                    verification codes with unknown sources.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+
+        <h2>ℹ️ About PhishGuard</h2>
+
+        <p>
+            PhishGuard is a web-based Phishing URL Detection System
+            designed to identify suspicious website URLs using
+            rule-based security analysis.
+        </p>
+
+        <h3>Technologies Used</h3>
+
+        <div class="tech-list">
+            <span>Python</span>
+            <span>Flask</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>SQLite</span>
+            <span>Regex</span>
+            <span>Validators</span>
+            <span>ReportLab</span>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>🛡️ PhishGuard</h3>
+
+        <p>
+            Protecting users from potential phishing threats.
+        </p>
+
+        <p>
+            © 2026 PhishGuard | Phishing URL Detection System
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
